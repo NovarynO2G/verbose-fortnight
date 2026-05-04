@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BOSS 302 | Limited Edition Headphones</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      font-family:'Montserrat',sans-serif;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:rgba(255,90,31,.12);
+      filter:blur(150px);
+      top:-250px;
+      right:-200px;
+      z-index:-1;
+    }
+
+    .navbar{
+      width:100%;
+      padding:24px 8%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(0,0,0,.35);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .nav-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:2px;
+    }
+
+    .logo span{
+      color:#ff5a1f;
+    }
+
+    .nav-btn{
+      text-decoration:none;
+      background:#ff5a1f;
+      color:white;
+      padding:14px 24px;
+      border-radius:14px;
+      font-weight:700;
+      transition:.3s ease;
+      box-shadow:0 0 30px rgba(255,90,31,.35);
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 45px rgba(255,90,31,.7);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:70px;
+      padding:140px 8% 80px;
+      flex-wrap:wrap;
+      position:relative;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:320px;
+      animation:fadeUp 1s ease;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:26px;
+      font-size:12px;
+      letter-spacing:2px;
+      font-weight:700;
+    }
+
+    h1{
+      font-size:88px;
+      line-height:.95;
+      font-weight:900;
+      margin-bottom:28px;
+    }
+
+    h1 span{
+      color:#ff5a1f;
+      text-shadow:0 0 30px rgba(255,90,31,.5);
+    }
+
+    .subtitle{
+      color:#cccccc;
+      font-size:18px;
+      line-height:1.9;
+      max-width:650px;
+      margin-bottom:38px;
+    }
+
+    .cta-group{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      padding:18px 34px;
+      border-radius:16px;
+      font-weight:800;
+      transition:.3s ease;
+      display:inline-block;
+    }
+
+    .primary{
+      background:#ff5a1f;
+      color:white;
+      box-shadow:0 0 35px rgba(255,90,31,.4);
+    }
+
+    .primary:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 0 55px rgba(255,90,31,.75);
+    }
+
+    .secondary{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      color:white;
+    }
+
+    .secondary:hover{
+      background:rgba(255,255,255,.1);
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:320px;
+      display:flex;
+      justify-content:center;
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:620px;
+      border-radius:30px;
+      box-shadow:
+      0 0 70px rgba(255,90,31,.15),
+      0 40px 90px rgba(0,0,0,.7);
+    }
+
+    section{
+      padding:110px 8%;
+    }
+
+    .section-title{
+      font-size:52px;
+      margin-bottom:18px;
+      font-weight:900;
+    }
+
+    .section-title span{
+      color:#ff5a1f;
+    }
+
+    .section-sub{
+      color:#bdbdbd;
+      line-height:1.8;
+      margin-bottom:55px;
+      max-width:720px;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:28px;
+    }
+
+    .card{
+      background:linear-gradient(145deg,#111,#0b0b0b);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:26px;
+      padding:34px;
+      transition:.35s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(255,90,31,.45);
+      box-shadow:0 15px 45px rgba(255,90,31,.12);
+    }
+
+    .card h3{
+      font-size:24px;
+      margin-bottom:18px;
+    }
+
+    .card p{
+      color:#c0c0c0;
+      line-height:1.8;
+    }
+
+    .reviews{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:28px;
+    }
+
+    .review{
+      background:#0d0d0d;
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:24px;
+      padding:30px;
+    }
+
+    .stars{
+      color:#ffb400;
+      margin-bottom:16px;
+      font-size:18px;
+    }
+
+    .review p{
+      color:#d0d0d0;
+      line-height:1.8;
+      margin-bottom:18px;
+    }
+
+    .review strong{
+      color:#ff5a1f;
+    }
+
+    .cta-section{
+      text-align:center;
+      background:
+      linear-gradient(to top,#050505,#0b0b0b);
+    }
+
+    .cta-section h2{
+      font-size:62px;
+      margin-bottom:22px;
+      font-weight:900;
+    }
+
+    .cta-section p{
+      max-width:720px;
+      margin:auto;
+      color:#c5c5c5;
+      line-height:1.9;
+      margin-bottom:38px;
+    }
+
+    footer{
+      text-align:center;
+      padding:35px;
+      color:#777;
+      border-top:1px solid rgba(255,255,255,.05);
+      font-size:14px;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-12px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @media(max-width:900px){
+
+      h1{
+        font-size:60px;
+      }
+
+      .section-title{
+        font-size:40px;
+      }
+
+      .cta-section h2{
+        font-size:46px;
+      }
+
+      .cta-group{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+        text-align:center;
+      }
+
+      .navbar{
+        padding:18px 6%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <div class="logo">
+        BOSS <span>302</span>
+      </div>
+
+      <a href="https://fktr.in/NqC4CCk" class="nav-btn" target="_blank">
+        Buy Now
+      </a>
+
+    </div>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <div class="badge">
+        LIMITED EDITION • PREMIUM AUDIO
+      </div>
+
+      <h1>
+        BUILT FOR <span>LEGENDS.</span>
+      </h1>
+
+      <p class="subtitle">
+        Aggressive styling. Deep immersive bass. Premium comfort. 
+        The BOSS 302 headphones are engineered for people who want their sound to feel as powerful as their presence.
+      </p>
+
+      <div class="cta-group">
+
+        <a href="https://fktr.in/NqC4CCk" class="btn primary" target="_blank">
+          Buy From Flipkart
+        </a>
+
+        <a href="#features" class="btn secondary">
+          Explore Features
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <!-- SAVE YOUR IMAGE AS: boss302.png -->
+      <img src="boss302.png" alt="BOSS 302 Headphones">
+
+    </div>
+
+  </section>
+
+  <section id="features">
+
+    <h2 class="section-title">
+      Why Everyone Notices <span>BOSS 302</span>
+    </h2>
+
+    <p class="section-sub">
+      More than headphones. This is a statement piece with premium styling and immersive sound engineered to stand out instantly.
+    </p>
+
+    <div class="features">
+
+      <div class="card">
+        <h3>🔥 Premium Design</h3>
+        <p>
+          Inspired by performance automotive aesthetics with an aggressive luxury finish.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🎧 Powerful Audio</h3>
+        <p>
+          Rich bass and detailed sound create an immersive listening experience for every genre.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>⚡ All Day Comfort</h3>
+        <p>
+          Soft cushioned earcups designed for gaming, music, travel, and binge sessions.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🔋 Wireless Freedom</h3>
+        <p>
+          Reliable battery performance and wireless convenience built for daily use.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <h2 class="section-title">
+      Customer <span>Reactions</span>
+    </h2>
+
+    <p class="section-sub">
+      People don’t just hear these headphones. They remember them.
+    </p>
+
+    <div class="reviews">
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          “Looks insanely premium. The bass hits hard and the design gets attention everywhere.”
+        </p>
+
+        <strong>– Aryan K.</strong>
+      </div>
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          “Feels like a luxury gadget straight out of a sports car commercial.”
+        </p>
+
+        <strong>– Dev M.</strong>
+      </div>
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          “Super comfortable and honestly one of the coolest looking headphones I’ve owned.”
+        </p>
+
+        <strong>– Rohan S.</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta-section">
+
+    <h2>
+      MADE FOR YOU.
+    </h2>
+
+    <p>
+      Limited edition energy. Premium wireless sound. 
+      One click away from upgrading your setup.
+    </p>
+
+    <a href="https://fktr.in/NqC4CCk" class="btn primary" target="_blank">
+      Get Yours Now
+    </a>
+
+  </section>
+
+  <footer>
+    © 2026 BOSS 302 Limited Edition Headphones
+  </footer>
+
+</body>
+</html>
